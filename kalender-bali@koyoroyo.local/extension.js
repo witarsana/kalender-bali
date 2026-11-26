@@ -43,30 +43,63 @@ export function parseOtonan(list) {
 }
 
 const BaliSection = GObject.registerClass(
-class BaliSection extends St.Button {
+class BaliSection extends St.BoxLayout {
     _init(ext) {
         super._init({
             style_class: 'events-button bali-section',
-            can_focus: true,
+            orientation: Clutter.Orientation.VERTICAL,
             x_expand: true,
-            child: new St.BoxLayout({
-                style_class: 'events-box',
-                orientation: Clutter.Orientation.VERTICAL,
-                x_expand: true,
-            }),
         });
         this._ext = ext;
 
-        this._title = new St.Label({style_class: 'events-title', text: 'Kalender Bali'});
-        this.child.add_child(this._title);
-        this.label_actor = this._title;
+        // Header: [title + chevron] toggles expand, [gear] opens prefs.
+        const header = new St.BoxLayout({style_class: 'bali-header', x_expand: true});
+        this.add_child(header);
+
+        this._toggle = new St.Button({
+            style_class: 'bali-toggle',
+            can_focus: true,
+            x_expand: true,
+            child: new St.BoxLayout({x_expand: true}),
+        });
+        this._title = new St.Label({
+            style_class: 'events-title',
+            text: 'Kalender Bali',
+            x_expand: true,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._chevron = new St.Icon({
+            style_class: 'bali-chevron',
+            icon_size: 16,
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._toggle.child.add_child(this._title);
+        this._toggle.child.add_child(this._chevron);
+        this._toggle.label_actor = this._title;
+        this._toggle.connect('clicked', () => {
+            const s = this._ext.getSettings();
+            s.set_boolean('expanded', !s.get_boolean('expanded'));
+        });
+        header.add_child(this._toggle);
+
+        const gear = new St.Button({
+            style_class: 'bali-gear',
+            can_focus: true,
+            accessible_name: 'Pengaturan Kalender Bali',
+            child: new St.Icon({icon_name: 'emblem-system-symbolic', icon_size: 14}),
+        });
+        gear.connect('clicked', () => {
+            Main.panel.closeCalendar();
+            this._ext.openPreferences();
+        });
+        header.add_child(gear);
 
         this._content = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
             style_class: 'bali-content',
             x_expand: true,
         });
-        this.child.add_child(this._content);
+        this.add_child(this._content);
 
         this._day = B.dayNumberOfDate(new Date());
     }
@@ -82,6 +115,9 @@ class BaliSection extends St.Button {
         const d = B.baliDate(n);
         const box = this._content;
         box.destroy_all_children();
+        const expanded = settings.get_boolean('expanded');
+        this._chevron.icon_name = expanded ? 'pan-up-symbolic' : 'pan-down-symbolic';
+        this._toggle.accessible_name = expanded ? 'Ringkas Kalender Bali' : 'Perluas Kalender Bali';
 
         box.add_child(wrapLabel(`${d.saptaWara} ${d.pancaWara}, Wuku ${d.wuku}`, 'bali-main'));
         box.add_child(wrapLabel(
@@ -93,12 +129,16 @@ class BaliSection extends St.Button {
                 rah.some(B.isMajor) ? 'bali-rahinan bali-rahinan-major' : 'bali-rahinan'));
         }
 
-        // Otonan
+        // Otonan on the selected day is shown even when collapsed.
         const people = parseOtonan(settings.get_strv('otonan'));
+        const today = people.filter(p => p.day !== n && B.daysToOtonan(n, p.day) === 0);
+        if (today.length)
+            box.add_child(wrapLabel(`Otonan: ${today.map(p => p.name).join(', ')}`, 'bali-rahinan bali-otonan'));
+
+        if (!expanded)
+            return;
+
         if (people.length) {
-            const today = people.filter(p => p.day !== n && B.daysToOtonan(n, p.day) === 0);
-            if (today.length)
-                box.add_child(wrapLabel(`Otonan: ${today.map(p => p.name).join(', ')}`, 'bali-rahinan bali-otonan'));
             const next = people
                 .map(p => ({...p, inDays: B.daysToOtonan(n + 1, p.day) + 1}))
                 .sort((a, b) => a.inDays - b.inDays)
@@ -132,10 +172,6 @@ class BaliSection extends St.Button {
         }
     }
 
-    vfunc_clicked() {
-        Main.panel.closeCalendar();
-        this._ext.openPreferences();
-    }
 });
 
 export default class KalenderBaliExtension extends Extension {
@@ -191,10 +227,12 @@ export default class KalenderBaliExtension extends Extension {
         this._clockSignal = dateMenu._clock.connect('notify::clock', () => this._updatePanel());
         this._lastPanelDay = null;
 
-        this._settingsSignal = this._settings.connect('changed', () => {
+        this._settingsSignal = this._settings.connect('changed', (_s, key) => {
+            this._section.refresh();
+            if (key === 'expanded')
+                return;
             this._lastPanelDay = null;
             this._updatePanel();
-            this._section.refresh();
             this._rebuildGrid();
         });
         this._updatePanel();

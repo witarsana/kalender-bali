@@ -7,6 +7,27 @@
   opacity: 0.85;
 }
 
+.bali-header {
+  spacing: 4px;
+}
+
+.bali-toggle,
+.bali-gear {
+  border-radius: 8px;
+  padding: 2px 4px;
+}
+
+.bali-toggle:hover,
+.bali-gear:hover,
+.bali-toggle:focus,
+.bali-gear:focus {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.bali-chevron {
+  opacity: 0.7;
+}
+
 .bali-content {
   spacing: 2px;
   padding-top: 2px;

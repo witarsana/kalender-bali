@@ -21,6 +21,10 @@
       <default>true</default>
       <summary>Show upcoming holy days</summary>
     </key>
+    <key name="expanded" type="b">
+      <default>false</default>
+      <summary>Show the full Balinese calendar section (otonan list, wewaran, dewasa, upcoming)</summary>
+    </key>
     <key name="otonan" type="as">
       <default>[]</default>
       <summary>Otonan entries as "Name|YYYY-MM-DD"</summary>

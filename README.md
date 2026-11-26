@@ -65,7 +65,7 @@ Perubahan JS kadang baru terbaca setelah logout/login, karena GNOME Shell menyim
 
 ## Pengaturan
 
-Klik section **Kalender Bali** di menu kalender, atau jalankan:
+Klik ikon gear di section **Kalender Bali** pada menu kalender, atau jalankan:
 
 ```bash
 gnome-extensions prefs kalender-bali@koyoroyo.local
@@ -78,6 +78,7 @@ gnome-extensions prefs kalender-bali@koyoroyo.local
 | Tandai kalender bulanan | aktif |
 | Wewaran lengkap & dewasa | aktif |
 | Rahinan berikut (3 terdekat) | aktif |
+| Section ringkas/lengkap (klik judul "Kalender Bali" untuk buka/tutup) | ringkas |
 | Daftar otonan (nama + tanggal lahir `YYYY-MM-DD`) | kosong |
 
 ## Uninstall
