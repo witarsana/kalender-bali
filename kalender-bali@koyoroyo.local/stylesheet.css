@@ -1,0 +1,83 @@
+/* Kalender Bali */
+
+.bali-panel-label {
+  margin-left: 8px;
+  font-size: 0.9em;
+  font-weight: normal;
+  opacity: 0.85;
+}
+
+.bali-content {
+  spacing: 2px;
+  padding-top: 2px;
+}
+
+.bali-main {
+  font-weight: bold;
+}
+
+.bali-sub {
+  font-size: 0.95em;
+}
+
+.bali-subtitle {
+  font-weight: bold;
+  font-size: 0.9em;
+  padding-top: 6px;
+}
+
+.bali-dim {
+  font-size: 0.85em;
+  opacity: 0.75;
+}
+
+.bali-rahinan {
+  font-weight: bold;
+  color: #e5a50a;
+  padding-top: 2px;
+}
+
+.bali-rahinan-major {
+  color: #ed5b4a;
+}
+
+.bali-otonan {
+  color: #62a0ea;
+}
+
+.bali-dewasa {
+  font-size: 0.9em;
+  font-weight: bold;
+  padding-top: 4px;
+}
+.bali-dewasa-3 { color: #57e389; }
+.bali-dewasa-2 { color: #8ff0a4; }
+.bali-dewasa-1 { color: #f6d32d; }
+.bali-dewasa-0 { color: #f66151; }
+
+/* Month grid marks.
+ * #calendarArea raises specificity above shell themes (e.g. Colloid uses
+ * `.calendar .calendar-day { color: ... !important }`). Rings use a 2px
+ * border with the margin reduced by 2px so the grid does not shift. */
+#calendarArea .calendar .calendar-day.bali-day-purnama,
+#calendarArea .calendar .calendar-day.bali-day-tilem,
+#calendarArea .calendar .calendar-day.bali-day-major {
+  border-width: 2px !important;
+  border-style: solid !important;
+  margin: 0 !important;
+}
+
+#calendarArea .calendar .calendar-day.bali-day-purnama {
+  border-color: rgba(246, 211, 45, 0.85) !important;
+}
+
+#calendarArea .calendar .calendar-day.bali-day-tilem {
+  border-color: rgba(154, 153, 150, 0.7) !important;
+}
+
+/* After purnama/tilem so the red ring wins when a major day falls on one. */
+#calendarArea .calendar .calendar-day.bali-day-major {
+  color: #ed5b4a !important;
+  font-weight: 800;
+  border-color: rgba(237, 91, 74, 0.95) !important;
+}

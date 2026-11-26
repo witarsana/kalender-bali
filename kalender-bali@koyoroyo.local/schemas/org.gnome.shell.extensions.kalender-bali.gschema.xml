@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.kalender-bali" path="/org/gnome/shell/extensions/kalender-bali/">
+    <key name="show-panel-label" type="b">
+      <default>true</default>
+      <summary>Show Balinese date next to the clock</summary>
+    </key>
+    <key name="panel-show-rahinan" type="b">
+      <default>true</default>
+      <summary>Show the holy day name in the panel instead of the date when there is one</summary>
+    </key>
+    <key name="mark-calendar" type="b">
+      <default>true</default>
+      <summary>Mark holy days, purnama and tilem in the month grid</summary>
+    </key>
+    <key name="show-details" type="b">
+      <default>true</default>
+      <summary>Show full wewaran and dewasa guide</summary>
+    </key>
+    <key name="show-upcoming" type="b">
+      <default>true</default>
+      <summary>Show upcoming holy days</summary>
+    </key>
+    <key name="otonan" type="as">
+      <default>[]</default>
+      <summary>Otonan entries as "Name|YYYY-MM-DD"</summary>
+    </key>
+  </schema>
+</schemalist>

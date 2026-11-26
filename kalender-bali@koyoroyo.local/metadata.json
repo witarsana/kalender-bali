@@ -1,0 +1,8 @@
+{
+  "uuid": "kalender-bali@koyoroyo.local",
+  "name": "Kalender Bali",
+  "description": "Balinese calendar in the date menu: wuku, wewaran, sasih & Saka, rahinan (Galungan, Kuningan, Nyepi, purnama/tilem, Kajeng Kliwon, Tumpek), dewasa guide and otonan reminders. Saka/Sasih algorithm ported from balinese-date-js-lib (Apache-2.0).",
+  "shell-version": ["48", "49", "50"],
+  "settings-schema": "org.gnome.shell.extensions.kalender-bali",
+  "url": "https://github.com/witarsana/kalender-bali"
+}

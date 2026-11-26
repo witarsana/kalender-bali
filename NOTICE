@@ -1,0 +1,8 @@
+Kalender Bali — GNOME Shell extension
+Copyright 2026 witarsana
+
+This product includes a port of balinese-date-js-lib 0.4.3
+(Pawukon, wewaran and Sasih/Saka computation, lib/balidate.js).
+Copyright 2018 Ida Bagus Putu Peradnya Dinata
+Licensed under the Apache License, Version 2.0
+https://github.com/peradnya/balinese-date-js-lib
